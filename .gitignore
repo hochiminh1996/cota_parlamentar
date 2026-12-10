@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Dados baixados e resultados
+data/
+output/
+*.csv
+*.zip
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs / SO
+.vscode/
+.idea/
+.DS_Store

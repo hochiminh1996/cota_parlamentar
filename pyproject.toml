@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cota-parlamentar"
+version = "0.1.0"
+description = "Análise dos gastos da cota parlamentar (CEAP) dos deputados federais."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pandas>=2.0", "requests>=2.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+cota-parlamentar = "cota_parlamentar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
