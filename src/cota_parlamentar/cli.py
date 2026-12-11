@@ -37,6 +37,13 @@ def criar_parser() -> argparse.ArgumentParser:
         help="Critério de agrupamento (padrão: deputado)",
     )
     parser.add_argument("--top", type=int, help="Mostrar apenas os N maiores gastos")
+    parser.add_argument(
+        "--deputado",
+        help="Filtrar por nome do deputado (parcial, ignora acentos e maiúsculas)",
+    )
+    parser.add_argument(
+        "--partido", help="Filtrar por sigla do partido (ex.: PT, PL, MDB)"
+    )
     parser.add_argument("--saida", type=Path, help="Salvar resultado em CSV")
     parser.add_argument(
         "--cache-dir", type=Path, default=Path("data"), help="Pasta de cache dos downloads"
@@ -58,10 +65,16 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         df = carregar_gastos(args.ano, args.cache_dir, args.atualizar)
-        resultado = gastos_agrupados(df, args.agrupar, args.top)
+        resultado = gastos_agrupados(
+            df, args.agrupar, args.top, args.deputado, args.partido
+        )
     except (ErroDeDados, ValueError) as exc:
         print(f"Erro: {exc}", file=sys.stderr)
         return 1
+
+    if resultado.empty:
+        print("Nenhum resultado para os filtros informados.", file=sys.stderr)
+        return 0
 
     if args.saida:
         args.saida.parent.mkdir(parents=True, exist_ok=True)

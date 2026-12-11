@@ -63,3 +63,40 @@ def test_zip_invalido():
 
 def test_formatar_reais():
     assert formatar_reais(1234567.8) == "R$ 1.234.567,80"
+
+
+@pytest.fixture
+def df_filtros():
+    return pd.DataFrame(
+        {
+            "txNomeParlamentar": ["João Silva", "João Silva", "Maria Souza", "Joana Lima"],
+            "sgPartido": ["PT", "PT", "PL", "PLP"],
+            "sgUF": ["SP", "SP", "RJ", "MG"],
+            "vlrLiquido": [10, 20, 100, 5],
+        }
+    )
+
+
+def test_filtro_por_nome_ignora_acento_e_maiuscula(df_filtros):
+    r = gastos_agrupados(df_filtros, deputado="joao silva")
+    assert list(r["txNomeParlamentar"]) == ["João Silva"]
+    assert r.iloc[0]["vlrLiquido"] == 30
+
+
+def test_filtro_por_nome_parcial(df_filtros):
+    r = gastos_agrupados(df_filtros, deputado="joa")
+    assert set(r["txNomeParlamentar"]) == {"João Silva", "Joana Lima"}
+
+
+def test_filtro_por_partido_e_exato(df_filtros):
+    r = gastos_agrupados(df_filtros, partido="pl")
+    assert list(r["txNomeParlamentar"]) == ["Maria Souza"]
+
+
+def test_filtro_nome_e_partido_juntos(df_filtros):
+    r = gastos_agrupados(df_filtros, deputado="joa", partido="PLP")
+    assert list(r["txNomeParlamentar"]) == ["Joana Lima"]
+
+
+def test_filtro_sem_resultado(df_filtros):
+    assert gastos_agrupados(df_filtros, deputado="inexistente").empty
