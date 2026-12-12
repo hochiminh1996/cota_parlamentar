@@ -4,6 +4,10 @@ Ferramenta em Python que baixa os dados abertos da **Cota para o Exercício da A
 
 Fonte dos dados: [Dados Abertos da Câmara dos Deputados](https://www.camara.leg.br/transparencia/gastos-parlamentares).
 
+<p align="center">
+  <img src="src/cota_parlamentar/icon.png" alt="Ícone do projeto" width="200">
+</p>
+
 ## Objetivo
 
 A cota parlamentar (CEAP) é uma verba pública, de valor expressivo, usada pelos deputados federais para custear despesas do mandato. Os dados são abertos, mas ficam em planilhas enormes que poucas pessoas conseguem abrir e interpretar.
@@ -13,6 +17,7 @@ Este projeto busca facilitar o acesso do cidadão a essa informação e apoiar o
 Ele também nasceu como estudo prático de análise de dados com Python, e serve para praticar boas práticas de organização de código: separação de responsabilidades, interface de linha de comando, cache de downloads e testes automatizados.
 
 Os números refletem apenas o que foi declarado nos dados abertos da Câmara e não representam juízo sobre a regularidade dos gastos.
+
 
 ## Instalação
 
